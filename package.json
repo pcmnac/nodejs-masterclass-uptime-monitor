@@ -1,0 +1,41 @@
+{
+  "name": "nodejs-masterclass-uptime-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample project from the Node.js Masterclass: a dependency-free uptime monitor API (HTTP and HTTPS servers, router, file-based storage)",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "packageManager": "npm@11.20.0",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env index.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test \"test/**/*.test.js\"",
+    "check": "npm run lint && npm run format:check && npm run test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pcmnac/nodejs-masterclass-uptime-monitor.git"
+  },
+  "author": "Paulo Coutinho <pcmnac@gmail.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/pcmnac/nodejs-masterclass-uptime-monitor/issues"
+  },
+  "homepage": "https://github.com/pcmnac/nodejs-masterclass-uptime-monitor#readme",
+  "keywords": [
+    "nodejs",
+    "uptime-monitor",
+    "node-masterclass"
+  ],
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "10.1.9",
+    "globals": "17.15.0",
+    "prettier": "3.10.2"
+  }
+}

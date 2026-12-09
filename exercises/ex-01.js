@@ -1,7 +1,6 @@
 // Dependencies
-const http = require('http');
-const url = require('url');
-const StringDecoder = require('string_decoder').StringDecoder;
+const http = require('node:http');
+const StringDecoder = require('node:string_decoder').StringDecoder;
 
 // Instantiate the HTTP server
 const httpServer = http.createServer(mainHandler);
@@ -14,19 +13,19 @@ httpServer.listen(httpPort, () => {
 
 function mainHandler(req, res) {
   // get the URL and parse it
-  const parsedUrl = url.parse(req.url, true);
+  const parsedUrl = new URL(req.url, 'http://localhost');
 
   // get the path
   const path = parsedUrl.pathname;
   const trimmedPath = path.replace(/^\/+|\/+$/g, '');
 
   // get the query string as an object
-  const queryStringObject = parsedUrl.query;
+  const queryStringObject = Object.fromEntries(parsedUrl.searchParams);
 
   // get the HTTP method
   const method = req.method.toLowerCase();
 
-  // get the headers as an object
+  // get the headers as an object (not logged: they may carry credentials)
   const headers = req.headers;
 
   // get the payload, if any
@@ -42,11 +41,12 @@ function mainHandler(req, res) {
     console.log(`request received on path: ${trimmedPath}
   with method: ${method}
   and with these query string parameters: ${JSON.stringify(queryStringObject)}
-  and these headers: ${JSON.stringify(headers)}
   and this payload: ${buffer}`);
 
     // choose the handler this request should go to
-    const chosenHandler = router[trimmedPath] || handlers.notFound;
+    const chosenHandler = Object.hasOwn(router, trimmedPath)
+      ? router[trimmedPath]
+      : handlers.notFound;
 
     const data = {
       trimmedPath,
@@ -58,7 +58,6 @@ function mainHandler(req, res) {
 
     // route the request
     chosenHandler(data, (statusCode = 200, payload = {}) => {
-
       // convert payload
       const payloadString = JSON.stringify(payload);
 
@@ -68,9 +67,10 @@ function mainHandler(req, res) {
       res.end(payloadString);
 
       // log response
-      console.log(`responded with statusCode: ${statusCode} and payload: ${payloadString}`)
+      console.log(
+        `responded with statusCode: ${statusCode} and payload: ${payloadString}`,
+      );
     });
-
   });
 }
 
@@ -78,14 +78,14 @@ function mainHandler(req, res) {
 const handlers = {};
 
 // hello handler
-handlers.hello = (data, callback) => {
+handlers.hello = (_data, callback) => {
   callback(200, {
     messase: 'Hello, World!',
   });
 };
 
 // sample handler
-handlers.notFound = (data, callback) => {
+handlers.notFound = (_data, callback) => {
   callback(404);
 };
 
