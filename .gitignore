@@ -1,2 +1,18 @@
+node_modules
+coverage
+
+# File-based storage written at runtime
 .data
+
+# Secrets and local configuration: certificates, keys and env files are never committed.
+.env
+.env.*
+!.env.example
 *.pem
+*.key
+*.crt
+
+# IDE and OS files
+.idea
+.vscode
+.DS_Store
