@@ -63,6 +63,10 @@ See [.env.example](./.env.example): `NODE_ENV`, `HTTP_PORT`, `HTTPS_PORT`, `HTTP
 - **Dependabot** bumps everything weekly with a 3-day cooldown.
 - `npm audit` runs in CI and fails on high or critical advisories.
 
+## Documentation
+
+[AGENTS.md](./AGENTS.md) (guide for coding agents), [docs/adr](./docs/adr/README.md) (decision records) and [CONTRIBUTING.md](./CONTRIBUTING.md).
+
 ## Security
 
 See [SECURITY.md](./SECURITY.md).
